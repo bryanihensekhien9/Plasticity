@@ -2,6 +2,10 @@
 Plasticity
 An Early-Warning Companion for Healthier Everyday Living
 
+Technology serves people.
+
+Not the other way around.
+
 Plasticity is building the world's most trusted early-warning companion for healthier everyday living by helping families understand and reduce everyday environmental exposures through observation, science, and practical action.
 
 Our first question is simple.
@@ -112,10 +116,21 @@ Families before technology.
 
 Long-term impact before short-term attention.
 
-Built By
+Prototype Repository
 
-Bryan Ihensekhien
+Maintained by Bryan Ihensekhien
 
-Founder Prototype Repository
+Built as part of the Plasticity Founders' Initiative.
 
-In collaboration with the Plasticity Founders' Research Journals.
+🚧 Status
+
+Version: V0
+
+Stage:
+Research Prototype
+
+Focus:
+Learning before scaling
+
+Current Priority:
+Helping families reduce everyday plastic exposure.
