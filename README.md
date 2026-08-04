@@ -1,6 +1,7 @@
-# Plasticity
-it’s about growth, flexibility, and detoxing from plastic toxicity.
-# Plasticity 🌱
+# Plasticity🌱
+Plasticity is building the world's most trusted early-warning companion for healthier everyday living by helping families understand and reduce environmental exposures through observation, science, and practical action.
+"How can we help one ordinary family live a little more safely?"
+# !st Step -
 *Growth. Flexibility. Detox from plastic toxicity.*
 
 ### The Problem
