@@ -1,5 +1,31 @@
 # Plasticity🌱
-Plasticity
+
+Hi 👋
+
+I'm Bryan Ihensekhien.
+
+I'm a Computing Science student at the University of Alberta with an interest in Artificial Intelligence, Machine Learning, and Software Engineering.
+
+Currently learning
+
+• Python
+• C++
+• Java
+• Machine Learning
+• Deep Learning
+• Data Structures & Algorithms
+
+My goals
+
+• Build AI systems that solve real-world problems.
+• Contribute to open-source software.
+• Secure internships in AI and software engineering.
+• Continue growing as a lifelong learner.
+
+Thanks for visiting!
+
+Intro : Plasticity
+
 An Early-Warning Companion for Healthier Everyday Living
 
 Technology serves people.
