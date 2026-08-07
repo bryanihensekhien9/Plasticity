@@ -1,3 +1,9 @@
+Prototype Notice
+
+This document is part of the Plasticity Version Zero engineering prototype.
+
+The guidance below is intended for educational and design purposes while the project is under development. Recommendations will be reviewed and refined against current scientific evidence before public release.
+
 The *V0 Content Table for Screen 3* — 42 guidance messages. 
 First-Version-Copy-Paste. No AI. Just logic.
 
