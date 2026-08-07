@@ -69,7 +69,7 @@ Hot | Drink | Single | 🔴 | **Better alternative.** Never pour boiling water i
 Hot | Food | Single | 🔴 | **Better alternative.** Don’t wrap hot akara or rice directly. Use paper first, then nylon.
 ---
 
-### *HOW YOU BUILDS IT*
+### *HOW YOU BUILD IT*
 1.  *Data structure*: Array of 42 objects with those 5 fields
 2.  *Logic*: `if container=Bottle AND temp=Hot AND use=Drink → show row 5`
 3.  *UI*: Show Color emoji + Message + 2 buttons: `Learn why` and `Share with other families`
