@@ -72,7 +72,7 @@ Recognize everyday environmental exposures.
 Make safer decisions.
 Report environmental observations.
 Build community knowledge.
-Generate trusted public data.
+Explore how trusted public environmental data might be generated.
 
 Every feature begins with one question:
 
@@ -84,7 +84,7 @@ it doesn't belong in Plasticity.
 
 Current Prototype Ideas
 
-• Photo-based plastic identification
+• Photo-based plastic identification -experimental 
 
 • Heat-risk guidance
 
@@ -125,6 +125,8 @@ Built as part of the Plasticity Founders' Initiative using an open research init
 🚧 Status
 
 Version: V0
+
+V0 is deliberately small: identify → answer a few questions → receive evidence-based guidance → take a practical action.
 
 Stage:
 Research Prototype
