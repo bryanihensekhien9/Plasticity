@@ -1,45 +1,61 @@
 # Plasticity V0 — Implementation Notes
 
-## Release status
+**Implementation snapshot:** 28 December 2026  
+**Branch:** `v0-working-prototype`
 
-This branch contains the first working web implementation of the three-screen V0 concept:
+## Implemented release scope
 
-1. Identify the container.
-2. Select temperature, intended use and single-use/reusable status.
-3. Receive deterministic guidance and a practical next step.
+This branch contains a working static web implementation of the three-screen V0 concept:
 
-The application is a static HTML, CSS and JavaScript web app. It has no backend, account system, analytics, AI model or external runtime dependency. A service worker caches the core application files for repeat offline use after the first successful load on HTTPS or localhost.
+1. Select a recognised container category.
+2. Select temperature, intended purpose and single-use/reusable status.
+3. Receive deterministic guidance, a rule identifier, explanation, practical action, evidence identifiers and limitations.
 
-## Decision-engine limits
+The application uses HTML, CSS and JavaScript. It has no backend, account system, analytics, AI model or external runtime dependency.
 
-The decision engine is intentionally conservative. It does not identify polymer/resin codes, additives, coatings, contamination, food-contact certification, actual chemical migration or measured exposure. It cannot certify that a particular item is safe.
+## Decision-engine behaviour
 
-The output labels are guidance prompts, not toxicological risk classifications. The app avoids declaring any container categorically safe based only on its shape, temperature or reuse status.
+The decision engine is a deterministic ordered ruleset. It validates supported inputs, applies explicit rule precedence and returns a safe fallback for unknown or incomplete inputs.
 
-## Scientific basis used in V0
+It does not identify polymer/resin codes, additives, coatings, contamination, food-contact certification, actual chemical migration or measured exposure. It cannot certify that a particular item is safe. Output labels are guidance prompts, not toxicological risk classifications.
 
-- Health Canada, Safe use of cookware and bakeware: use plastic products according to their intended purpose and instructions; avoid heating or storing food in plastic containers not intended for that purpose; avoid visibly damaged, stained or unpleasant-smelling containers.
-  https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html
-- U.S. FDA, Food Packaging & Other Substances that Come in Contact with Food: food-contact materials are regulated for defined intended uses.
-  https://www.fda.gov/food/food-ingredients-packaging/food-packaging-other-substances-come-contact-food-information-consumers
-- U.S. FDA, Microplastics and Nanoplastics in Foods: current evidence does not demonstrate that levels detected in foods pose a human-health risk; scientific methods and evidence remain developing.
-  https://www.fda.gov/food/environmental-contaminants-food/microplastics-and-nanoplastics-foods
+## Automated verification
 
-These sources support general intended-use and uncertainty messaging. They do not validate every individual message or every container/use combination in the app.
+A Node.js test suite exists at `tests/decision-engine.test.js` and runs with `npm test` on Node.js 20 or later. GitHub Actions is configured in `.github/workflows/verify-v0.yml`.
 
-## Known limitations before public testing
+The input space contains 126 possible tuples:
+- 7 item categories
+- 3 temperature choices
+- 3 intended-purpose choices
+- 2 lifecycle choices
 
-- Infant-feeding guidance is deliberately deferred to manufacturer and public-health instructions. The app must not be used to determine formula preparation or sterilisation procedures.
-- The current purpose choices are generic. A later version should constrain valid purpose choices by item type and make “unknown” explicit.
-- The current logic is a transparent ruleset, not a scientifically validated 42-row risk model.
-- No user research, usability study, formal test suite, accessibility audit or independent scientific review has yet been completed.
-- Offline caching is enabled only after the app is hosted over HTTPS or run on localhost.
+Only 42 tuples are purpose-matched to the configured intended purpose of each item. The remaining 84 tuples are purpose mismatches and are tested separately as mismatch cases. Tests also assert expected rule selection across all 42 purpose-matched combinations, invalid-input fallbacks and evidence-ID integrity.
 
-## Next engineering tasks
+Passing tests establish only that code behaviour matches the assertions. They do not establish scientific validity, public-health safety, usability or real-world effectiveness.
 
-1. Add automated unit tests for all decision branches and invalid combinations.
-2. Add a structured, versioned guidance dataset with source IDs, evidence notes, confidence and review dates.
-3. Improve purpose choices so they are appropriate to each item.
-4. Conduct independent scientific review before any public-health claims.
-5. Run usability testing with a small group of families and document findings.
-6. Deploy a preview build and verify offline behaviour on mobile devices.
+## Evidence and source limitations
+
+The source register separates public regulator pages from Plasticity-authored editorial guardrails. Health Canada and U.S. FDA sources provide general context about intended use and food-contact materials. They do not validate every individual rule or every container/use combination. The FDA microplastics page is contextual information and is not used as proof that a particular container is safe or unsafe.
+
+The external sources are Canadian and U.S. sources. They are not a substitute for review against applicable Nigerian or other local requirements.
+
+## Offline behaviour
+
+A web manifest and service worker are implemented. The service worker caches core application files after an initial successful load over HTTPS or localhost. Offline operation should be checked on each target browser/device; the presence of a service worker alone is not proof of every offline scenario.
+
+## Not yet completed
+
+- Independent scientific / food-contact materials review of every rule and source mapping.
+- User research or usability testing with families.
+- Accessibility audit, including keyboard and screen-reader testing.
+- Formal validation of guidance outcomes against real products or measured exposure.
+- Local regulatory review for intended deployment jurisdictions.
+
+## Next engineering and validation tasks
+
+1. Obtain qualified review of each guidance rule and its evidence mapping.
+2. Record reviewer credentials, date, version and disposition for each rule.
+3. Review local regulatory context before deployment outside Canada/U.S.
+4. Test first-load and repeat-load offline behaviour on target mobile browsers.
+5. Test keyboard and screen-reader interaction.
+6. Conduct a documented, non-clinical usability pilot before public release.
