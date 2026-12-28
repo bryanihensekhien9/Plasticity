@@ -1,7 +1,7 @@
 import { ITEMS, makeGuidance, purposeFor } from "./decision-engine.js";
 
 const state = { container: null, temperature: "cold", purpose: "drink", lifecycle: "single" };
-const screens = [1, 2, 3].map(n => document.getElementById(\`screen-\${n}\`));
+const screens = [1, 2, 3].map(n => document.getElementById(`screen-${n}`));
 
 function showScreen(number) {
   screens.forEach((screen, index) => { screen.hidden = index + 1 !== number; });
@@ -22,16 +22,16 @@ function renderGuidance() {
     state.purpose[0].toUpperCase() + state.purpose.slice(1),
     state.lifecycle === "single" ? "Single-use" : "Reusable"
   ];
-  const sourceList = result.evidenceIds.map(id => \`<li>\${id}</li>\`).join("");
-  document.getElementById("result-content").innerHTML = \`
-    <div class="result-card \${result.status === "alternative" ? "status-alternative" : "status-caution"}">
-      <div class="result-label">\${statusText}</div>
-      <h2>\${result.title}</h2>
-      <p>\${result.explanation}</p>
-      <p class="action-line">A practical next step: \${result.action}</p>
-      <div class="answer-summary">\${summary.map(value => \`<span>\${value}</span>\`).join("")}</div>
-      <p class="evidence-note"><strong>Rule:</strong> \${result.ruleId} · <strong>Evidence references:</strong> \${result.evidenceIds.join(", ")}</p>
-    </div>\`;
+  const sourceList = result.evidenceIds.map(id => `<li>${id}</li>`).join("");
+  document.getElementById("result-content").innerHTML = `
+    <div class="result-card ${result.status === "alternative" ? "status-alternative" : "status-caution"}">
+      <div class="result-label">${statusText}</div>
+      <h2>${result.title}</h2>
+      <p>${result.explanation}</p>
+      <p class="action-line">A practical next step: ${result.action}</p>
+      <div class="answer-summary">${summary.map(value => `<span>${value}</span>`).join("")}</div>
+      <p class="evidence-note"><strong>Rule:</strong> ${result.ruleId} · <strong>Evidence references:</strong> ${result.evidenceIds.join(", ")}</p>
+    </div>`;
   showScreen(3);
 }
 
@@ -75,7 +75,7 @@ document.getElementById("start-over").addEventListener("click", reset);
 
 document.getElementById("share-guidance").addEventListener("click", async () => {
   const guidance = makeGuidance(state.container, state.temperature, state.purpose, state.lifecycle);
-  const text = \`Plasticity guidance for \${guidance.itemLabel}: \${guidance.title}. \${guidance.explanation} Practical next step: \${guidance.action} This is an educational prototype, not a safety certification. \${location.href}\`;
+  const text = `Plasticity guidance for ${guidance.itemLabel}: ${guidance.title}. ${guidance.explanation} Practical next step: ${guidance.action} This is an educational prototype, not a safety certification. ${location.href}`;
   const status = document.getElementById("share-status");
   try {
     if (navigator.share) {
