@@ -16,7 +16,7 @@ const EVIDENCE = Object.freeze({
   intendedUse: ["HC-COOKWARE", "FDA-FOOD-CONTACT"],
   damaged: ["HC-COOKWARE"],
   infant: ["INFANT-DEFERRED"],
-  microplastics: ["FDA-MICROPLASTICS"]
+  editorial: ["PROTOTYPE-EDITORIAL"]
 });
 
 export const GUIDANCE_VERSION = "0.1.0";
@@ -98,7 +98,10 @@ export function makeGuidance(container, temperature, purpose, lifecycle) {
 
   const evidenceIds = container === "baby" ? EVIDENCE.infant :
     ruleId === "REUSABLE-INSTRUCTIONS" ? EVIDENCE.damaged :
-    ruleId === "PURPOSE-MISMATCH" || ruleId.includes("HOT") ? EVIDENCE.intendedUse : EVIDENCE.intendedUse;
+    ruleId === "PURPOSE-MISMATCH" || ruleId.includes("HOT") ||
+    ruleId.includes("SINGLE") || ruleId.includes("REUSE") || ruleId.includes("BUCKET")
+      ? [...EVIDENCE.intendedUse, ...EVIDENCE.editorial]
+      : EVIDENCE.intendedUse;
 
   return {
     status, ruleId, title, explanation, action,
@@ -116,7 +119,7 @@ function unknownGuidance(explanation) {
     explanation,
     action: "Do not use the item for food or drink until its material and intended use are known. Choose a clearly intended food-contact container instead.",
     itemLabel: "Unknown item",
-    evidenceIds: ["HC-COOKWARE", "FDA-FOOD-CONTACT"],
+    evidenceIds: ["HC-COOKWARE", "FDA-FOOD-CONTACT", "PROTOTYPE-EDITORIAL"],
     limitations: ["Input is unsupported or incomplete", "Cannot identify material or intended use", "Not a safety certification or public-health assessment"]
   };
 }
