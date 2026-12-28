@@ -1,0 +1,79 @@
+{
+  "version": "0.2.0",
+  "reviewSnapshot": "2026-12-28",
+  "reviewStatus": "public-source-desk-review-completed; not independent scientific validation",
+  "reviewMethod": "Source pages opened and checked for title, publisher, relevant statements and stated limitations. No independent toxicological or regulatory opinion was obtained.",
+  "sources": [
+    {
+      "id": "HC-COOKWARE",
+      "sourceType": "government_regulator_guidance",
+      "jurisdiction": "Canada",
+      "publisher": "Health Canada",
+      "title": "The safe use of cookware and bakeware",
+      "url": "https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html",
+      "pageDate": "2025-09-08",
+      "reviewedOn": "2026-12-28",
+      "supports": [
+        "Use plastic containers and plastic wrap according to the manufacturer's intended use and instructions.",
+        "Avoid visibly damaged, stained or unpleasant-smelling plastic containers.",
+        "Do not heat or store food in plastic containers that are not intended for that purpose.",
+        "Transfer of substances depends on factors including material, food type and conditions of use; high temperatures are identified as a condition where transfer from plastics is more likely."
+      ],
+      "limitations": "General Canadian consumer guidance. It does not validate every Plasticity decision branch, identify an unknown product's material or approval, or provide a risk rating for each item/use combination."
+    },
+    {
+      "id": "FDA-FOOD-CONTACT",
+      "sourceType": "government_regulator_consumer_information",
+      "jurisdiction": "United States",
+      "publisher": "U.S. Food and Drug Administration",
+      "title": "Food Packaging & Other Substances that Come in Contact with Food - Information for Consumers",
+      "url": "https://www.fda.gov/food/food-ingredients-packaging/food-packaging-other-substances-come-contact-food-information-consumers",
+      "reviewedOn": "2026-12-28",
+      "supports": [
+        "Food-contact substances are evaluated for defined intended uses.",
+        "FDA authorization processes consider migration and toxicological information for the intended use."
+      ],
+      "limitations": "U.S. regulatory context. It does not establish approval for a specific unidentified item, replace manufacturer instructions, or establish Canadian or Nigerian regulatory compliance."
+    },
+    {
+      "id": "FDA-MICROPLASTICS",
+      "sourceType": "government_regulator_scientific_context",
+      "jurisdiction": "United States",
+      "publisher": "U.S. Food and Drug Administration",
+      "title": "Microplastics and Nanoplastics in Foods",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/microplastics-and-nanoplastics-foods",
+      "reviewedOn": "2026-12-28",
+      "supports": [
+        "FDA states that current scientific evidence does not demonstrate that levels detected in foods pose a human-health risk.",
+        "FDA states that evidence is insufficient to show that microplastics and nanoplastics from plastic food packaging migrate into foods and beverages."
+      ],
+      "limitations": "Scientific context only. This source is not used as proof that any particular container is safe or unsafe and does not support a container-specific rule."
+    },
+    {
+      "id": "INFANT-DEFERRED",
+      "sourceType": "internal_editorial_guardrail",
+      "jurisdiction": "Plasticity V0",
+      "publisher": "Plasticity V0",
+      "title": "Infant-feeding guidance deferred",
+      "url": null,
+      "reviewedOn": "2026-12-28",
+      "supports": [
+        "The prototype does not determine infant formula preparation temperatures, sterilisation procedures or feeding safety."
+      ],
+      "limitations": "Internal scope and safety guardrail, not an external scientific source. Users are directed to current public-health guidance and manufacturer instructions."
+    },
+    {
+      "id": "PROTOTYPE-EDITORIAL",
+      "sourceType": "internal_editorial_guardrail",
+      "jurisdiction": "Plasticity V0",
+      "publisher": "Plasticity V0",
+      "title": "Conservative prototype guidance",
+      "url": null,
+      "reviewedOn": "2026-12-28",
+      "supports": [
+        "When the prototype cannot establish an item's identity or intended use, it should avoid asserting suitability and provide a conservative next step."
+      ],
+      "limitations": "Internal editorial risk-control decision, not an independently validated scientific or regulatory conclusion."
+    }
+  ]
+}

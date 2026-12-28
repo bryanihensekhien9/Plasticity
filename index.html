@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="Plasticity helps families make more informed everyday decisions about plastic food and drink containers.">
+  <title>Plasticity — Everyday decisions, clearer guidance</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Plasticity home">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>plasticity<span class="brand-dot">.</span></span>
+    </a>
+    <span class="header-note">V0 · Research prototype</span>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A little more clarity for everyday choices</p>
+      <h1 id="page-title">Make the next choice<br><em>a more informed one.</em></h1>
+      <p class="intro-copy">Answer a few simple questions about a container. Plasticity will show practical guidance, explain what it can and cannot tell you, and suggest a next step.</p>
+    </section>
+
+    <nav class="progress" aria-label="Your progress">
+      <div class="progress-step is-current" data-progress="1"><span>01</span><span>Identify</span></div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-progress="2"><span>02</span><span>Context</span></div>
+      <div class="progress-line"></div>
+      <div class="progress-step" data-progress="3"><span>03</span><span>Guidance</span></div>
+    </nav>
+
+    <section class="panel" id="screen-1" aria-labelledby="screen-1-title">
+      <div class="panel-heading">
+        <p class="step-kicker">STEP 1 OF 3</p>
+        <h2 id="screen-1-title">What are you using?</h2>
+        <p>Select the item that most closely matches the container.</p>
+      </div>
+      <div class="choice-grid" id="container-choices">
+        <button class="choice-card" type="button" data-container="bottle"><span class="choice-icon" aria-hidden="true">◯</span><span class="choice-name">Bottle</span><span class="choice-desc">Water or other drinks</span></button>
+        <button class="choice-card" type="button" data-container="cup"><span class="choice-icon" aria-hidden="true">▱</span><span class="choice-name">Cup</span><span class="choice-desc">Hot or cold drinks</span></button>
+        <button class="choice-card" type="button" data-container="takeaway"><span class="choice-icon" aria-hidden="true">▤</span><span class="choice-name">Takeaway container</span><span class="choice-desc">Packed or delivered food</span></button>
+        <button class="choice-card" type="button" data-container="plate"><span class="choice-icon" aria-hidden="true">◎</span><span class="choice-name">Plate or bowl</span><span class="choice-desc">Serving food</span></button>
+        <button class="choice-card" type="button" data-container="baby"><span class="choice-icon" aria-hidden="true">♧</span><span class="choice-name">Baby bottle</span><span class="choice-desc">Infant feeding</span></button>
+        <button class="choice-card" type="button" data-container="bucket"><span class="choice-icon" aria-hidden="true">▱</span><span class="choice-name">Bucket or pail</span><span class="choice-desc">Household water storage</span></button>
+        <button class="choice-card choice-wide" type="button" data-container="sachet"><span class="choice-icon" aria-hidden="true">◇</span><span class="choice-name">Sachet or food bag</span><span class="choice-desc">Single-use wrapping or packaging</span></button>
+      </div>
+      <div class="panel-actions"><span class="microcopy">You can change this selection at any time.</span><button class="button button-primary" id="to-context" type="button" disabled>Continue <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section class="panel" id="screen-2" aria-labelledby="screen-2-title" hidden>
+      <div class="panel-heading">
+        <p class="step-kicker">STEP 2 OF 3</p>
+        <h2 id="screen-2-title">A little more context.</h2>
+        <p>Guidance depends on how the item is being used.</p>
+      </div>
+      <div class="field-group">
+        <fieldset>
+          <legend>What temperature will it contact?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="temperature" value="cold" checked><span>Cold</span></label>
+            <label><input type="radio" name="temperature" value="warm"><span>Warm</span></label>
+            <label><input type="radio" name="temperature" value="hot"><span>Hot</span></label>
+          </div>
+          <p class="field-help">Choose the closest description of the food or liquid, not the room temperature.</p>
+        </fieldset>
+        <fieldset>
+          <legend>What is the intended use?</legend>
+          <div class="segmented segmented-three">
+            <label><input type="radio" name="purpose" value="drink" checked><span>Drink</span></label>
+            <label><input type="radio" name="purpose" value="food"><span>Food</span></label>
+            <label><input type="radio" name="purpose" value="storage"><span>Storage</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>What kind of item is it?</legend>
+          <div class="segmented">
+            <label><input type="radio" name="lifecycle" value="single" checked><span>Single-use</span></label>
+            <label><input type="radio" name="lifecycle" value="reusable"><span>Designed to be reused</span></label>
+          </div>
+          <p class="field-help">If you do not know, choose single-use / unknown.</p>
+        </fieldset>
+        <div class="notice notice-soft"><strong>Important limitation</strong><span>This version does not verify labels, food-contact approval, previous contents or visible damage. Select “single-use” when reuse status is unknown, and follow the manufacturer's instructions.</span></div>
+      </div>
+      <div class="panel-actions"><button class="button button-quiet" id="back-to-identify" type="button">← Back</button><button class="button button-primary" id="show-guidance" type="button">See guidance <span aria-hidden="true">→</span></button></div>
+    </section>
+
+    <section class="panel result-panel" id="screen-3" aria-labelledby="screen-3-title" hidden>
+      <div class="result-topline"><p class="step-kicker">YOUR PLASTICITY GUIDANCE</p><button class="text-button" id="edit-answers" type="button">Edit answers</button></div>
+      <div id="result-content" aria-live="polite"></div>
+      <div class="result-disclaimer"><strong>Important:</strong> This is an educational prototype, not a product-safety certification, medical recommendation or laboratory assessment. The app cannot identify plastic type, additives, contamination or actual migration into food.</div>
+      <div class="sources" id="sources">
+        <h3>Sources behind this guidance</h3>
+        <ul>
+          <li><a href="https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html" target="_blank" rel="noopener noreferrer">Health Canada — Safe use of cookware and bakeware</a></li>
+          <li><a href="https://www.fda.gov/food/food-ingredients-packaging/food-packaging-other-substances-come-contact-food-information-consumers" target="_blank" rel="noopener noreferrer">U.S. FDA — Food packaging and food-contact substances</a></li>
+          <li><a href="https://www.fda.gov/food/environmental-contaminants-food/microplastics-and-nanoplastics-foods" target="_blank" rel="noopener noreferrer">U.S. FDA — Microplastics and nanoplastics in foods</a> <span class="source-context">(background context; not validation of individual container recommendations)</span></li>
+        </ul>
+      </div>
+      <div class="panel-actions"><button class="button button-quiet" id="start-over" type="button">Start again</button><button class="button button-primary" id="share-guidance" type="button">Share guidance <span aria-hidden="true">↗</span></button></div>
+      <p class="share-status" id="share-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>Plasticity V0</span><span>Observe · Understand · Choose · Learn</span><span>Built to learn, not to alarm.</span></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
