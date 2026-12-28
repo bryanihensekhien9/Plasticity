@@ -37,6 +37,15 @@
       "supports": ["The prototype does not determine infant formula preparation, temperature or sterilisation instructions."],
       "limitations": "Not an external scientific source. Refer users to manufacturer instructions and current public-health guidance.",
       "reviewedOn": null
+    },
+    {
+      "id": "PROTOTYPE-EDITORIAL",
+      "publisher": "Plasticity V0 editorial guardrail",
+      "title": "Conservative prototype guidance",
+      "url": null,
+      "supports": ["Use an alternative when item identity or intended use is not established."],
+      "limitations": "Editorial risk-control rule, not an independently validated scientific or regulatory conclusion.",
+      "reviewedOn": null
     }
   ]
 }
