@@ -1,0 +1,42 @@
+{
+  "version": "0.1.0",
+  "reviewStatus": "initial-reference-register-not-independent-review",
+  "sources": [
+    {
+      "id": "HC-COOKWARE",
+      "publisher": "Health Canada",
+      "title": "Safe use of cookware and bakeware",
+      "url": "https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html",
+      "supports": ["Use products according to intended purpose and instructions", "Avoid using visibly damaged plastic containers"],
+      "limitations": "General consumer guidance; does not validate every Plasticity rule or every container category.",
+      "reviewedOn": null
+    },
+    {
+      "id": "FDA-FOOD-CONTACT",
+      "publisher": "U.S. Food and Drug Administration",
+      "title": "Food Packaging & Other Substances that Come in Contact with Food",
+      "url": "https://www.fda.gov/food/food-ingredients-packaging/food-packaging-other-substances-come-contact-food-information-consumers",
+      "supports": ["Food-contact materials are evaluated for defined intended conditions of use."],
+      "limitations": "U.S. regulatory context; does not establish approval for a specific unidentified item or substitute for local regulatory review.",
+      "reviewedOn": null
+    },
+    {
+      "id": "FDA-MICROPLASTICS",
+      "publisher": "U.S. Food and Drug Administration",
+      "title": "Microplastics and Nanoplastics in Foods",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/microplastics-and-nanoplastics-foods",
+      "supports": ["Current evidence does not demonstrate that levels detected in foods pose a human-health risk."],
+      "limitations": "Evidence and measurement methods continue to develop; this source does not establish that all exposure is harmless.",
+      "reviewedOn": null
+    },
+    {
+      "id": "INFANT-DEFERRED",
+      "publisher": "Plasticity V0 editorial guardrail",
+      "title": "Infant-feeding guidance deferred",
+      "url": null,
+      "supports": ["The prototype does not determine infant formula preparation, temperature or sterilisation instructions."],
+      "limitations": "Not an external scientific source. Refer users to manufacturer instructions and current public-health guidance.",
+      "reviewedOn": null
+    }
+  ]
+}
