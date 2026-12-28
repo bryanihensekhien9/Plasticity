@@ -45,7 +45,7 @@ export function makeGuidance(container, temperature, purpose, lifecycle) {
     status = "alternative";
     ruleId = "PURPOSE-MISMATCH";
     title = "Choose an item made for this use";
-    explanation = \`This item is commonly used for \${expectedPurpose}, but you selected \${purpose}. Plasticity cannot confirm that it is suitable for that different use.\`;
+    explanation = `This item is commonly used for ${expectedPurpose}, but you selected ${purpose}. Plasticity cannot confirm that it is suitable for that different use.`;
     action = "Use a clean container specifically intended for the food, drink or storage task.";
   } else if (container === "baby") {
     ruleId = "INFANT-FEEDING-DEFER";
