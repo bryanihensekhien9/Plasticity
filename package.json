@@ -1,0 +1,14 @@
+{
+  "name": "plasticity-v0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline-first educational prototype with deterministic, testable guidance.",
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
