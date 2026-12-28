@@ -1,0 +1,10 @@
+{
+  "name": "Plasticity — Everyday Decisions",
+  "short_name": "Plasticity",
+  "description": "A practical guide to everyday plastic food and drink container choices.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#173f35"
+}
